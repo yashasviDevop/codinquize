@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordPress Developer Aptitude Test — 90 MCQs</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#121a2b;
+      --muted:#9fb0d3;
+      --text:#eaf2ff;
+      --accent:#6aa5ff;
+      --accent-2:#7ef0c1;
+      --danger:#ff6b6b;
+      --success:#28d394;
+      --warning:#ffd166;
+      --border:rgba(255,255,255,.08);
+      --chip:#1b253b;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+      background:black;
+      color:var(--text); line-height:1.55;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;z-index:10;backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(11,18,32,.9), rgba(11,18,32,.6)); border-bottom:1px solid var(--border)}
+    header .inner{display:flex;align-items:center;gap:16px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#0b1220;font-weight:900}
+    .pill{padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:12px;background:rgba(255,255,255,.03)}
+    .main{padding:24px 0 60px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.00)); border:1px solid var(--border); border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    @media (max-width: 900px){.hero{grid-template-columns:1fr}}
+    .hero .left{padding:28px}
+    .title{font-size:28px;font-weight:800;margin:0 0 8px}
+    .subtitle{color:var(--muted);margin:0 0 18px}
+    .metrics{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+    .metric{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--chip);border:1px solid var(--border);border-radius:12px;color:#cfe0ff;font-size:13px}
+    .hero .right{padding:24px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    button.btn{appearance:none;border:none;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#3dd1ff);color:#051224;border:1px solid #65b7ff}
+    .btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+
+    /* Quiz */
+    #quizCard{margin-top:24px;padding:0}
+    #quizHeader{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border)}
+    #progressWrap{display:flex;align-items:center;gap:10px}
+    #progressBar{height:10px;background:#1f2b45;border-radius:999px;overflow:hidden;width:220px;border:1px solid var(--border)}
+    #progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    #filters{display:flex;gap:10px;flex-wrap:wrap}
+    #filters input{padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--text)}
+
+    #quizBody{padding:16px 20px}
+    .q{padding:16px;border:1px solid var(--border);border-radius:14px;margin:14px 0;background:rgba(255,255,255,.02)}
+    .qhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+    .qid{font-weight:700;color:#d3e6ff}
+    .qlevel{font-size:12px;color:#a9badb;background:rgba(255,255,255,.03);padding:4px 8px;border-radius:999px;border:1px solid var(--border)}
+    .qtext{margin:8px 0 10px;font-weight:600}
+    .options{display:grid;gap:8px}
+    .opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--border);border-radius:12px;cursor:pointer;background:rgba(255,255,255,.01)}
+    .opt:hover{background:rgba(255,255,255,.04)}
+    .opt input{margin-top:3px}
+
+    .quizActions{display:flex;justify-content:flex-end;gap:12px;padding:16px 20px;border-top:1px solid var(--border)}
+
+    /* Results */
+    #resultCard{display:none;margin-top:24px}
+    .scoreWrap{padding:20px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+    .score{font-size:28px;font-weight:900}
+    .badge{padding:6px 10px;border-radius:999px;font-weight:700}
+    .ok{background:rgba(40,211,148,.15);color:var(--success);border:1px solid rgba(40,211,148,.4)}
+    .warn{background:rgba(255,107,107,.15);color:var(--danger);border:1px solid rgba(255,107,107,.4)}
+
+    .answerItem{padding:16px;border-bottom:1px solid var(--border)}
+    .answerItem h4{margin:0 0 8px}
+    .ansRow{display:flex;gap:12px;align-items:center}
+    .pillRight{background:rgba(40,211,148,.18);color:var(--success);border:1px solid rgba(40,211,148,.45)}
+    .pillWrong{background:rgba(255,107,107,.18);color:var(--danger);border:1px solid rgba(255,107,107,.45)}
+
+    .correctText{color:var(--success);font-weight:700}
+    .wrongText{color:var(--danger);font-weight:700}
+
+    .footerNote{color:var(--muted);font-size:13px;padding:16px 20px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container inner">
+      <div class="logo">
+        <div class="logo-badge">WP</div>
+        <div>
+          WordPress Developer Aptitude Test
+          <div class="pill">90 MCQs • Beginner → Pro</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="card hero">
+      <div class="left">
+        <h1 class="title">Practice like the interview. 🎯</h1>
+        <p class="subtitle">Answer 90 mixed-level questions covering core, theme dev, plugins, REST API, security, performance, DB, WP‑CLI, multisite, Gutenberg, and more. Submit to see answers: <span style="color:var(--success);font-weight:700">green = correct</span>, <span style="color:var(--danger);font-weight:700">red = wrong</span>.</p>
+        <div class="metrics">
+          <div class="metric">⏱️ ~45–60 mins</div>
+          <div class="metric">🧠 Beginner • Intermediate • Pro</div>
+          <div class="metric">📈 Result breakdown per question</div>
+        </div>
+        <div class="cta">
+          <button class="btn btn-primary" id="startBtn">Start Quiz</button>
+          <button class="btn btn-secondary" id="showAllBtn">Show Questions First</button>
+        </div>
+      </div>
+      <div class="right">
+        <div class="card" style="padding:18px">
+          <div style="font-weight:800;margin-bottom:8px">Tips to score high</div>
+          <ul style="margin:0;padding-left:18px;color:#cfe0ff">
+            <li>Skim all questions, answer known ones first.</li>
+            <li>Use elimination for tricky MCQs.</li>
+            <li>Recall function names + template hierarchy.</li>
+            <li>Security: nonces, sanitize/escape, roles/capabilities.</li>
+            <li>Performance: enqueue, hooks, caching, queries.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quizCard" class="card" style="display:none">
+      <div id="quizHeader">
+        <div id="progressWrap">
+          <div class="pill" id="progressText">0 / 90 answered</div>
+          <div id="progressBar"><div id="progressFill"></div></div>
+        </div>
+        <div id="filters">
+          <input type="text" id="search" placeholder="Search question text… (optional)" />
+        </div>
+      </div>
+      <div id="quizBody"></div>
+      <div class="quizActions">
+        <button class="btn btn-secondary" id="resetBtn">Reset</button>
+        <button class="btn btn-primary" id="submitBtn">Submit Answers</button>
+      </div>
+      <div class="footerNote">After you submit, you'll see all 90 questions with your answers in <span class="correctText">green</span> or <span class="wrongText">red</span> and a total score.</div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="resultCard" class="card">
+      <div class="scoreWrap">
+        <div class="score" id="scoreText">Score: 0 / 90</div>
+        <div id="gradeBadge" class="badge ok">Ready</div>
+        <div class="pill">Click any item below to expand/collapse details</div>
+      </div>
+      <div id="answersList"></div>
+      <div class="quizActions">
+        <button class="btn btn-secondary" id="editBtn">Back to Edit Answers</button>
+        <button class="btn btn-primary" id="retryBtn">Retry Quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 90 mixed-level WordPress MCQs
+    const QUESTIONS = [
+      // --- Beginner (30) ---
+      {q:"WordPress is written in which programming language?", opts:["Python","PHP","Java","C++"], a:1, lvl:"Beginner"},
+      {q:"Default database used by WordPress?", opts:["MongoDB","PostgreSQL","MySQL/MariaDB","Oracle"], a:2, lvl:"Beginner"},
+      {q:"File that contains database credentials?", opts:["wp-settings.php","wp-config.php","index.php","functions.php"], a:1, lvl:"Beginner"},
+      {q:"CMS stands for?", opts:["Content Management System","Code Management System","Cloud Management System","Control Management Software"], a:0, lvl:"Beginner"},
+      {q:"Which is NOT a default role?", opts:["Administrator","Editor","Subscriber","Manager"], a:3, lvl:"Beginner"},
+      {q:"Themes are primarily written in", opts:["PHP, CSS, JavaScript","Python and HTML","Java only","C++ and CSS"], a:0, lvl:"Beginner"},
+      {q:"Purpose of functions.php in a theme", opts:["Connect DB","Add custom features and hooks","Store images","Create users"], a:1, lvl:"Beginner"},
+      {q:"What is a WordPress plugin?", opts:["Theme editor","Extends functionality","Database tool","Hosting service"], a:1, lvl:"Beginner"},
+      {q:"SEO-friendly permalink", opts:["?p=123","/year/month/day/post-name/","/post-name/","/category/?id=12"], a:2, lvl:"Beginner"},
+      {q:"Default admin URL", opts:["/admin","/dashboard","/wp-admin","/cms-admin"], a:2, lvl:"Beginner"},
+      {q:"Which file displays a single post?", opts:["single.php","page.php","archive.php","home.php"], a:0, lvl:"Beginner"},
+      {q:"Which runs first per request?", opts:["index.php","wp-config.php","wp-load.php","wp-settings.php"], a:0, lvl:"Beginner"},
+      {q:"Which improves speed the most?", opts:["Many plugins","Enable caching","Plain text theme","More posts"], a:1, lvl:"Beginner"},
+      {q:"Template for 404 page", opts:["error.php","404.php","notfound.php","missing.php"], a:1, lvl:"Beginner"},
+      {q:"WP REST API provides", opts:["GraphQL","JSON endpoints for CRUD","SOAP","RSS only"], a:1, lvl:"Beginner"},
+      {q:"Popular security plugin", opts:["Yoast SEO","iThemes Security","Elementor","WPBakery"], a:1, lvl:"Beginner"},
+      {q:".htaccess manages", opts:["Users","Permalinks/redirects/security","Theme data","Widgets"], a:1, lvl:"Beginner"},
+      {q:"Register custom post type", opts:["wp_create_post_type","add_custom_type","register_post_type","post_type_add"], a:2, lvl:"Beginner"},
+      {q:"Purpose of wp_nonce_field()", opts:["CSRF protection","Add CSS","Add post","Delete spam"], a:0, lvl:"Beginner"},
+      {q:"Enable Network setup (Multisite) path", opts:["wp-network.php","wp-admin/network.php","wp-multisite.php","network-setup.php"], a:1, lvl:"Beginner"},
+      {q:"Media uploads default directory", opts:["/wp-content/uploads","/wp-admin/uploads","/uploads","/media"], a:0, lvl:"Beginner"},
+      {q:"Switch theme where?", opts:["Tools","Appearance → Themes","Settings → General","Plugins"], a:1, lvl:"Beginner"},
+      {q:"Create menu from?", opts:["Appearance → Menus","Settings → Reading","Users","Tools"], a:0, lvl:"Beginner"},
+      {q:"Widgets located under", opts:["Appearance","Settings","Tools","Users"], a:0, lvl:"Beginner"},
+      {q:"Disable comments globally?", opts:["Posts → Add New","Settings → Discussion","Settings → Reading","Appearance → Customize"], a:1, lvl:"Beginner"},
+      {q:"Which file holds theme header info?", opts:["style.css","theme.json","header.php","readme.txt"], a:0, lvl:"Beginner"},
+      {q:"Gutenberg is", opts:["Security plugin","Block editor","Theme","Server"], a:1, lvl:"Beginner"},
+      {q:"Customizer accessed from", opts:["Tools","Appearance → Customize","Users","Media"], a:1, lvl:"Beginner"},
+      {q:"Export content from", opts:["Tools → Export","Settings → Export","Plugins","Users"], a:0, lvl:"Beginner"},
+      {q:"Site Health found in", opts:["Tools","Dashboard","Tools → Site Health","Settings"], a:2, lvl:"Beginner"},
+
+      // --- Intermediate (30) ---
+      {q:"Function to enqueue scripts", opts:["wp_add_script","load_script","wp_enqueue_script","add_script"], a:2, lvl:"Intermediate"},
+      {q:"Register script with dependencies", opts:["wp_register_script(name, src, deps)","wp_add_script(name, deps)","wp_script(src, deps)","enqueue_script(src)"], a:0, lvl:"Intermediate"},
+      {q:"Get theme directory URI", opts:["get_template_directory_uri()","get_theme_url()","theme_dir()","wp_get_theme_uri()"], a:0, lvl:"Intermediate"},
+      {q:"Child theme stylesheet enqueue best practice", opts:["Load before parent","Use @import in CSS","Use wp_enqueue_scripts with parent as dependency","Inline CSS"], a:2, lvl:"Intermediate"},
+      {q:"Hook type in WP", opts:["Filters & Actions","Sessions & Cookies","Events & Methods","Controllers & Models"], a:0, lvl:"Intermediate"},
+      {q:"Sanitize text input", opts:["wp_kses_post","sanitize_text_field","esc_attr","esc_html"], a:1, lvl:"Intermediate"},
+      {q:"Escape attribute value", opts:["esc_html","esc_attr","sanitize_title","wp_strip_all_tags"], a:1, lvl:"Intermediate"},
+      {q:"Prepare SQL safely", opts:["$wpdb->query($sql)","$wpdb->prepare(query, args)","Run raw mysqli","Use eval"], a:1, lvl:"Intermediate"},
+      {q:"Template hierarchy: category archive falls back to", opts:["archive.php","category.php","home.php","single.php"], a:0, lvl:"Intermediate"},
+      {q:"Custom taxonomy register", opts:["add_taxonomy","register_taxonomy","create_taxonomy","wp_add_tax"], a:1, lvl:"Intermediate"},
+      {q:"Add image size", opts:["add_image_size","set_image_size","register_image_size","new_image_size"], a:0, lvl:"Intermediate"},
+      {q:"Retrieve post meta", opts:["get_post_meta","get_meta","post_meta","wp_meta_get"], a:0, lvl:"Intermediate"},
+      {q:"Non-persistent cache API", opts:["wp_cache_*","transients API","object cache drop-in","setcookie"], a:0, lvl:"Intermediate"},
+      {q:"REST route register function", opts:["add_rest_route","register_rest_route","wp_add_route","rest_register"], a:1, lvl:"Intermediate"},
+      {q:"Make CPT support REST", opts:["'show_in_rest' => true","'rest' => true","'api' => true","'json' => true"], a:0, lvl:"Intermediate"},
+      {q:"Correct capability check", opts:["current_user_can('edit_posts')","user_can('role')","is_admin('editor')","can_user('edit')"], a:0, lvl:"Intermediate"},
+      {q:"Cron event schedule help", opts:["wp_schedule_event","wp_cron_add","schedule_cron","set_cron"], a:0, lvl:"Intermediate"},
+      {q:"Disable XML-RPC for security via", opts:["Settings → Reading","Filter 'xmlrpc_enabled'","Users → Profile","Media → Library"], a:1, lvl:"Intermediate"},
+      {q:"Move wp-admin to custom URL best handled by", opts:["Editing core","Plugin/security rules","Changing siteurl","Deleting wp-admin"], a:1, lvl:"Intermediate"},
+      {q:"Minify & combine assets technique", opts:["Use Autoptimize/Build tools","Inline everything","Disable cache","Multiple jQuery versions"], a:0, lvl:"Intermediate"},
+      {q:"Staging vs Production", opts:["Same DB","Different environments","Edit core in prod","No backups"], a:1, lvl:"Intermediate"},
+      {q:"Prevent direct file access with", opts:["if (!defined('ABSPATH')) exit;","require admin","die(); everywhere","chmod 777"], a:0, lvl:"Intermediate"},
+      {q:"Add customizer setting", opts:["add_setting","wp_setting_add","customizer_add","set_theme_mod"], a:0, lvl:"Intermediate"},
+      {q:"Hook to add meta boxes", opts:["add_meta_boxes","admin_init","init","save_post"], a:0, lvl:"Intermediate"},
+      {q:"WP-CLI install command", opts:["wp core install","wp install core","wp start","wp setup install"], a:0, lvl:"Intermediate"},
+      {q:"Switch to different PHP version is handled at", opts:["WordPress admin","Web server/hosting config","functions.php","wp-config.php only"], a:1, lvl:"Intermediate"},
+      {q:"Which image format supports transparency best for logos?", opts:["JPEG","PNG","BMP","WEBP never"], a:1, lvl:"Intermediate"},
+      {q:"Permalink flush programmatically", opts:["flush_rewrite_rules()","update_permalinks()","rewrite_flush()","wp_flush()"], a:0, lvl:"Intermediate"},
+      {q:"WP Query avoid N+1 by", opts:["Using meta_query only","Using pre_get_posts wisely","Query once, cache results","Raw SQL in loop"], a:2, lvl:"Intermediate"},
+      {q:"Create page template filename header needs", opts:["/* Template Name: Name */","// Template: Name","@template Name","#Template Name"], a:0, lvl:"Intermediate"},
+
+      // --- Pro (30) ---
+      {q:"Best practice for enqueueing jQuery in frontend", opts:["Load CDN and deregister core","Use bundled 'jquery' handle with dependency","Inline a custom jQuery","Load at head always"], a:1, lvl:"Pro"},
+      {q:"Avoid XSS output in HTML by", opts:["sanitize_text_field on output","esc_html / esc_attr","wp_kses_data on input only","No need if trusted"], a:1, lvl:"Pro"},
+      {q:"Hardening file permissions typical (Linux)", opts:["777 files & folders","644 files / 755 folders","600 everything","666 files"], a:1, lvl:"Pro"},
+      {q:"Object cache drop-in filename", opts:["object-cache.php","wp-object.php","cache-object.php","memcached.php"], a:0, lvl:"Pro"},
+      {q:"Scale search with", opts:["WP_Query only","Elasticsearch/OpenSearch via plugin","XML-RPC","Transients"], a:1, lvl:"Pro"},
+      {q:"Safe place to store API keys", opts:["In theme files","In wp-config or env vars","In JS bundle","In post meta plain"], a:1, lvl:"Pro"},
+      {q:"Multisite uploads table is", opts:["wp_uploads","shared_uploads","Shared per network","Per site in wp_{blog_id}_posts/terms/meta"], a:3, lvl:"Pro"},
+      {q:"Filter to modify REST response", opts:["rest_prepare_{type}","the_content","rest_response","wp_rest_modify"], a:0, lvl:"Pro"},
+      {q:"Block Editor settings via", opts:["theme.json","wp-block.php","gutenberg.json","editor.php"], a:0, lvl:"Pro"},
+      {q:"Server push now replaced by", opts:["HTTP/3 QUIC optimizations","HTTP/2 only","No replacement","WebSockets"], a:0, lvl:"Pro"},
+      {q:"Full Page Cache layer typically", opts:["Opcode cache","Reverse proxy (NGINX/Cloudflare/Page Caching)","DB cache only","Browser cache only"], a:1, lvl:"Pro"},
+      {q:"Security headers via", opts:[".htaccess / server config","wp-admin only","style.css","robots.txt"], a:0, lvl:"Pro"},
+      {q:"Composer usage in WP dev", opts:["Manage PHP deps and autoload","Only JS packages","Not for WP","Replace wp-admin"], a:0, lvl:"Pro"},
+      {q:"Cron spawning on traffic called", opts:["WP-Cron pseudo-cron","Real system cron only","Async jobs API","Heartbeat"], a:0, lvl:"Pro"},
+      {q:"Avoid duplicate queries in loops via", opts:["Setup PostData reset","wp_reset_postdata() after custom loops","Use global post only","Ignore"], a:1, lvl:"Pro"},
+      {q:"Primary key in wp_posts", opts:["ID","post_id","pid","guid"], a:0, lvl:"Pro"},
+      {q:"Make query performant on meta keys", opts:["INDEX meta_key/meta_value","No indexes","Use LIKE on value","Store JSON always"], a:0, lvl:"Pro"},
+      {q:"Add role with custom capability", opts:["add_role","register_role","wp_add_role","create_role"], a:0, lvl:"Pro"},
+      {q:"Nonces expire roughly", opts:["12 hours per tick","1 hour","24 hours","5 mins"], a:0, lvl:"Pro"},
+      {q:"Best image loading strategy", opts:["Disable lazyload","native lazyload + proper sizes/srcset","Use huge images","Inline base64 always"], a:1, lvl:"Pro"},
+      {q:"Prevent plugin conflicts namespace by", opts:["Global functions","Unique prefixes/namespaces","Same function names","No autoload"], a:1, lvl:"Pro"},
+      {q:"When creating custom tables use", opts:["dbDelta with proper SQL","Raw CREATE TABLE only","Manually edit DB","wp_insert_table"], a:0, lvl:"Pro"},
+      {q:"Update options frequently read", opts:["autoload = yes wisely","autoload for all options","never autoload","random"], a:0, lvl:"Pro"},
+      {q:"Disable REST API for guests via", opts:["rest_authentication_errors filter","Remove wp-json file","Block robots","404.php"], a:0, lvl:"Pro"},
+      {q:"Queue heavy tasks", opts:["During page load","Background processing/queues","In header.php","On cron only at every load"], a:1, lvl:"Pro"},
+      {q:"GDPR compliance includes", opts:["Consent + data export/erase","Ignore cookies","Disable analytics","Store passwords in plain"], a:0, lvl:"Pro"},
+      {q:"WooCommerce product is a", opts:["Custom table only","Custom Post Type 'product'","User type","Taxonomy"], a:1, lvl:"Pro"},
+      {q:"Protect wp-config.php additionally by", opts:["Deny from all via server rules","Move into /wp-admin","Make 777","Embed in theme"], a:0, lvl:"Pro"},
+      {q:"Best way to localize JS data", opts:["wp_localize_script","window.global = ...","Inline <script> var ...","AJAX every time"], a:0, lvl:"Pro"},
+      {q:"Which hook to alter query before run?", opts:["pre_get_posts","init","wp","template_redirect"], a:0, lvl:"Pro"},
+
+      // Additional mixed (to reach 90)
+      {q:"Default table for users is", opts:["wp_user","wp_users","wp_user_meta","wpaccounts"], a:1, lvl:"Mixed"},
+      {q:"User meta stored in", opts:["wp_usermeta","wp_user_meta","wp_meta_users","wp_users_meta"], a:0, lvl:"Mixed"},
+      {q:"Get site option across network", opts:["get_site_option","get_option","get_network_option","get_blog_option"], a:0, lvl:"Mixed"},
+      {q:"Filter content output", opts:["the_excerpt","the_content","content_filter","wp_text"], a:1, lvl:"Mixed"},
+      {q:"Gutenberg block registered via", opts:["register_block_type","add_block","block_register","create_block"], a:0, lvl:"Mixed"},
+      {q:"Correct way to load translations in plugin", opts:["load_plugin_textdomain","set_textdomain","i18n_load","add_textdomain"], a:0, lvl:"Mixed"},
+      {q:"Non-blocking JS loading technique", opts:["defer/async attributes","Place in head without deps","Inline large bundles","Multiple jQuery versions"], a:0, lvl:"Mixed"},
+      {q:"Template for static page", opts:["page.php","single.php","front-page.php always","home.php only"], a:0, lvl:"Mixed"},
+      {q:"Front page displays blog when", opts:["Reading → Your homepage displays: latest posts","Always fixed","Theme force","Not possible"], a:0, lvl:"Mixed"},
+      {q:"CLI search-replace DB command", opts:["wp search-replace","wp db replace","wp replace","wp db search"], a:0, lvl:"Mixed"},
+      {q:"Safely enqueue styles", opts:["wp_enqueue_style","link in header.php","@import in CSS","Inline all"], a:0, lvl:"Mixed"},
+      {q:"Term meta API function", opts:["get_term_meta","get_tax_meta","term_meta_get","wp_get_term"], a:0, lvl:"Mixed"},
+      {q:"Rewrite rules stored in", opts:["DB options (rewrite_rules)","htpasswd","wp_posts","wp_terms"], a:0, lvl:"Mixed"},
+      {q:"Protect against SQLi by", opts:["prepare statements & sanitize","addslashes only","trust admin","none"], a:0, lvl:"Mixed"},
+      {q:"WP_DEBUG enables", opts:["Debug logging/display","Caching","Production mode","Minification"], a:0, lvl:"Mixed"},
+      {q:"Correct constant to log to file", opts:["WP_DEBUG_LOG","WP_LOG_DEBUG","DEBUG_LOG","SAVEQUERIES_ONLY"], a:0, lvl:"Mixed"},
+      {q:"Show admin bar on front", opts:["show_admin_bar(true)","display_bar()","adminbar_show()","user_can_bar()"], a:0, lvl:"Mixed"},
+      {q:"Hook for login form customize", opts:["login_enqueue_scripts","admin_head","wp_head","init"], a:0, lvl:"Mixed"},
+      {q:"Secure password hashing uses", opts:["wp_hash_password (bcrypt/portable)","md5 only","sha1 only","plain"], a:0, lvl:"Mixed"},
+      {q:"Slow query detection option", opts:["SAVEQUERIES","SLOWQUERY","LOG_QUERIES","DB_DEBUG_SLOW"], a:0, lvl:"Mixed"},
+      {q:"Preferred source control for WP projects", opts:["Git","SVN only","ZIPs by email","None"], a:0, lvl:"Mixed"},
+      {q:"Media regeneration tool", opts:["Regenerate Thumbnails","Image Builder","Thumb Maker","Media Fixer"], a:0, lvl:"Mixed"},
+      {q:"Disable emojis via", opts:["remove_action emoji scripts/filters","Delete wp-emoji.js file","Core hack","Not possible"], a:0, lvl:"Mixed"},
+      {q:"Best practice for translations path", opts:["/languages in plugin/theme","/i18n anywhere","/po-files root","/langroot"], a:0, lvl:"Mixed"},
+      {q:"Capability to install plugins", opts:["install_plugins","activate_plugins","manage_options","edit_plugins"], a:0, lvl:"Mixed"},
+      {q:"Output escaping for URLs", opts:["esc_url","esc_attr","esc_html","sanitize_text_field"], a:0, lvl:"Mixed"},
+      {q:"Nonce verify server side", opts:["wp_verify_nonce","check_nonce","verify_nonce","nonce_verify"], a:0, lvl:"Mixed"},
+      {q:"AJAX action hooks (logged-in)", opts:["wp_ajax_{action}","ajax_action","wp_action_ajax","admin_ajax"], a:0, lvl:"Mixed"},
+      {q:"AJAX action hooks (logged-out)", opts:["wp_ajax_nopriv_{action}","ajax_public","wp_ajax_public","nopriv_ajax"], a:0, lvl:"Mixed"},
+      {q:"Best way to enqueue admin scripts", opts:["admin_enqueue_scripts","enqueue_admin","wp_enqueue_admin","admin_scripts"], a:0, lvl:"Mixed"},
+      {q:"Hook to add columns in admin list table", opts:["manage_{post_type}_posts_columns","admin_columns","list_columns","posts_columns"], a:0, lvl:"Mixed"},
+      {q:"Sanitize email input", opts:["sanitize_email","esc_attr","sanitize_text_field","filter_var only"], a:0, lvl:"Mixed"},
+      {q:"Pagination helper", opts:["paginate_links","wp_nav_pages","page_links","pagination()"], a:0, lvl:"Mixed"},
+      {q:"Robots control file", opts:["robots.txt","robot.txt","robots.ini","crawler.txt"], a:0, lvl:"Mixed"},
+      {q:"Disable file edit in admin by", opts:["DISALLOW_FILE_EDIT","DISABLE_EDIT","NO_FILE_EDIT","ADMIN_NO_EDIT"], a:0, lvl:"Mixed"},
+      {q:"Set memory limit constant", opts:["WP_MEMORY_LIMIT","PHP_MEMORY","MEMORY_WP","WP_LIMIT"], a:0, lvl:"Mixed"},
+      {q:"Hook to run after theme switch", opts:["after_switch_theme","switch_theme_done","theme_switched","init"], a:0, lvl:"Mixed"},
+      {q:"Get uploads base URL", opts:["wp_get_upload_dir().baseurl","content_url('uploads')","site_url('/uploads')","get_upload_url()"], a:0, lvl:"Mixed"},
+      {q:"Detect mobile via", opts:["wp_is_mobile()","is_mobile()","mobile()","detect_mobile()"], a:0, lvl:"Mixed"},
+      {q:"Default role on new install", opts:["Subscriber","Author","Editor","Contributor"], a:0, lvl:"Mixed"},
+      {q:"Block JSON LD schema output often provided by", opts:["SEO plugins","Core only","Theme only","None"], a:0, lvl:"Mixed"},
+      {q:"Schedule single event at time", opts:["wp_schedule_single_event","wp_schedule_once","wp_single_cron","wp_schedule_at"], a:0, lvl:"Mixed"},
+      {q:"Which constant turns on script debug (unminified)?", opts:["SCRIPT_DEBUG","DEBUG_SCRIPT","WP_SCRIPT_DEBUG","SCRIPTS_DEV"], a:0, lvl:"Mixed"}
+    ];
+
+    // Ensure exactly 90 items
+    if(QUESTIONS.length !== 90){
+      console.warn('Currently', QUESTIONS.length, 'questions loaded (expected 90).');
+    }
+
+    const startBtn = document.getElementById('startBtn');
+    const showAllBtn = document.getElementById('showAllBtn');
+    const quizCard = document.getElementById('quizCard');
+    const quizBody = document.getElementById('quizBody');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultCard = document.getElementById('resultCard');
+    const answersList = document.getElementById('answersList');
+    const scoreText = document.getElementById('scoreText');
+    const gradeBadge = document.getElementById('gradeBadge');
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+    const searchInput = document.getElementById('search');
+    const retryBtn = document.getElementById('retryBtn');
+    const editBtn = document.getElementById('editBtn');
+
+    // Shuffle for a mixed exam vibe
+    function shuffle(arr){ return arr.map(v=>[v,Math.random()]).sort((a,b)=>a[1]-b[1]).map(v=>v[0]); }
+
+    let data = shuffle(QUESTIONS).map((item, idx) => ({id: idx+1, ...item}));
+
+    function renderQuiz(list){
+      quizBody.innerHTML = '';
+      list.forEach(item => {
+        const wrap = document.createElement('div');
+        wrap.className = 'q';
+        wrap.dataset.qid = item.id;
+        wrap.innerHTML = `
+          <div class="qhead">
+            <div class="qid">Q${item.id}</div>
+            <div class="qlevel">${item.lvl}</div>
+          </div>
+          <div class="qtext">${item.q}</div>
+          <div class="options">
+            ${item.opts.map((op, i)=>`
+              <label class="opt">
+                <input type="radio" name="q_${item.id}" value="${i}" />
+                <div><strong>${['a','b','c','d'][i]} )</strong> ${op}</div>
+              </label>
+            `).join('')}
+          </div>
+        `;
+        quizBody.appendChild(wrap);
+      });
+      updateProgress();
+    }
+
+    function getAnswers(){
+      const answers = {};
+      data.forEach(item => {
+        const chosen = document.querySelector(`input[name="q_${item.id}"]:checked`);
+        answers[item.id] = chosen ? Number(chosen.value) : null;
+      });
+      return answers;
+    }
+
+    function updateProgress(){
+      const a = getAnswers();
+      const answered = Object.values(a).filter(v=>v!==null).length;
+      progressText.textContent = `${answered} / ${data.length} answered`;
+      progressFill.style.width = `${(answered/data.length)*100}%`;
+    }
+
+    function grade(answers){
+      let correct = 0;
+      const rows = data.map(item => {
+        const user = answers[item.id];
+        const isCorrect = user === item.a;
+        if(isCorrect) correct++;
+        return {item, user, isCorrect};
+      });
+      return {correct, rows};
+    }
+
+    function renderResults(g){
+      answersList.innerHTML = '';
+      scoreText.textContent = `Score: ${g.correct} / ${data.length}`;
+      const pct = (g.correct / data.length) * 100;
+      gradeBadge.textContent = pct >= 75 ? 'Great! Interview-ready' : pct >= 55 ? 'Good. Review & retry' : 'Keep practicing';
+      gradeBadge.className = `badge ${pct >= 55 ? 'ok' : 'warn'}`;
+
+      g.rows.forEach(({item, user, isCorrect}) => {
+        const div = document.createElement('div');
+        div.className = 'answerItem';
+        const userText = user===null ? '<em>No answer selected</em>' : `${['a','b','c','d'][user]}) ${item.opts[user]}`;
+        const correctText = `${['a','b','c','d'][item.a]}) ${item.opts[item.a]}`;
+        div.innerHTML = `
+          <h4>Q${item.id}. ${item.q}</h4>
+          <div class="ansRow">
+            <span class="pill ${isCorrect? 'pillRight':'pillWrong'}">${isCorrect ? 'Correct' : 'Wrong'}</span>
+            <div>Your answer: <span class="${isCorrect?'correctText':'wrongText'}">${userText}</span></div>
+          </div>
+          ${!isCorrect ? `<div style="margin-top:6px;color:#cfe0ff">Correct answer: <span class="correctText">${correctText}</span></div>`:''}
+        `;
+        div.addEventListener('click', ()=>{
+          const s = div.querySelector('.ansRow').nextElementSibling;
+          if(s) s.style.display = s.style.display === 'none' ? '' : 'none';
+        });
+        answersList.appendChild(div);
+      });
+    }
+
+    // Events
+    startBtn.addEventListener('click', () => {
+      document.querySelector('.hero').style.display = 'none';
+      quizCard.style.display = '';
+      renderQuiz(data);
+    });
+
+    showAllBtn.addEventListener('click', () => {
+      quizCard.style.display = '';
+      renderQuiz(data);
+      window.scrollTo({top: quizCard.offsetTop - 20, behavior: 'smooth'});
+    });
+
+    quizBody.addEventListener('change', (e)=>{
+      if(e.target.matches('input[type="radio"]')) updateProgress();
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const answers = getAnswers();
+      const {correct, rows} = grade(answers);
+      renderResults({correct, rows});
+      resultCard.style.display = '';
+      window.scrollTo({top: resultCard.offsetTop - 10, behavior:'smooth'});
+    });
+
+    resetBtn.addEventListener('click', () => {
+      quizBody.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      updateProgress();
+    });
+
+    retryBtn.addEventListener('click', () => {
+      // reshuffle and reset
+      data = shuffle(QUESTIONS).map((item, idx)=>({id: idx+1, ...item}));
+      answersList.innerHTML='';
+      scoreText.textContent='Score: 0 / 90';
+      resultCard.style.display='none';
+      renderQuiz(data);
+      quizCard.style.display='';
+      window.scrollTo({top: quizCard.offsetTop - 10, behavior:'smooth'});
+    });
+
+    editBtn.addEventListener('click', () => {
+      resultCard.style.display='none';
+      quizCard.style.display='';
+      window.scrollTo({top: quizCard.offsetTop - 10, behavior:'smooth'});
+    });
+
+    searchInput.addEventListener('input', (e)=>{
+      const term = e.target.value.toLowerCase();
+      const filtered = data.filter(d => d.q.toLowerCase().includes(term));
+      renderQuiz(filtered.length? filtered : data);
+    });
+  </script>
+</body>
+</html>
